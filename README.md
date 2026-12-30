@@ -1,71 +1,71 @@
 # FolderTone 3.2
 
-**Цвет системных папок Windows, который выбираешь ты.** Лёгкая утилита для Windows 11 x64: HEX, палитра, системные значки и опционально рамка выделения рабочего стола. Оригинальные DLL Windows не заменяются.
+**Choose the color of your Windows system folders.** A lightweight tool for Windows 11 x64: choose any HEX color, use a palette, recolor compatible system icons, and optionally match the desktop selection rectangle. Original Windows DLLs are never replaced.
 
-[Русский](README.md) · [English](docs/README.en.md) · [Скачать последнюю версию](https://github.com/vadrop/FolderTone/releases/latest) · [Изменения](CHANGELOG.md)
+[English](README.md) · [Русский](docs/README.ru.md) · [Download the latest version](https://github.com/vadrop/FolderTone/releases/latest) · [Changelog](CHANGELOG.md)
 
-## До и после
+## Before and after
 
-![До и после: обычные системные папки Windows и те же значки в оттенке #9F70CD, а также примеры мятного, золотого и графитового цветов](docs/images/before-after.ru.png)
+![Before and after: original Windows system folder icons and the same icons recolored in #9F70CD, with mint, gold and graphite examples](docs/images/before-after.png)
 
-*Наглядное сравнение создано из подлинных ресурсов значков Windows и результата генерации FolderTone. Это пример работы, а не снимок пользовательского рабочего стола.*
+*Visual comparison rendered from genuine Windows icon resources and FolderTone-generated themes. This is an illustrative example, not a personal desktop screenshot.*
 
-## Две языковые версии
+## Two language editions
 
-Выбери отдельную программу на нужном языке: [Скачать русскую версию (RU)](https://github.com/vadrop/FolderTone/releases/download/v3.2/FolderTone-3.2-RU.exe) или [скачать английскую версию (EN)](https://github.com/vadrop/FolderTone/releases/download/v3.2/FolderTone-3.2-EN.exe). [ZIP с обеими версиями](https://github.com/vadrop/FolderTone/releases/download/v3.2/FolderTone-3.2-Windows-x64.zip).
+Choose the separate application in your preferred language: [Download the English edition (EN)](https://github.com/vadrop/FolderTone/releases/download/v3.2/FolderTone-3.2-EN.exe) or [download the Russian edition (RU)](https://github.com/vadrop/FolderTone/releases/download/v3.2/FolderTone-3.2-RU.exe). [ZIP with both editions](https://github.com/vadrop/FolderTone/releases/download/v3.2/FolderTone-3.2-Windows-x64.zip).
 
-Каждая версия всегда открывается на своём языке, независимо от языка Windows. Переключатель языка не нужен. Функции обеих версий одинаковы.
+Each edition always opens in its own language, regardless of the Windows display language. There is no language selector. Both editions have the same features.
 
-![Русский интерфейс FolderTone 3.2 с палитрой](docs/images/interface.ru.png)
+![English FolderTone 3.2 interface with the color palette](docs/images/interface.en.png)
 
-*Интерфейс снят непосредственно из русской сборки. Системный запрос UAC Windows и технические сообщения сторонних компонентов остаются на языке системы или компонента.*
-## Возможности
+*Interface captured directly from the compiled English edition. Windows UAC prompts and technical messages produced by external components remain in their own language.*
+## Features
 
-- Две отдельные версии: русский и английский интерфейс, собственные диалоги и сообщения.
-- Произвольный цвет папок из палитры или по шестизначному HEX (`779B62`, например).
-- Сохранение исходной формы, объёма, теней и прозрачности иконок. Поддерживаются подходящие обычные и специальные системные папки, в том числе часть иконок навигации Проводника.
-- По желанию синхронизирует рамку и прозрачную заливку выделения мышью на рабочем столе с цветом папок.
-- Восстановление предыдущих настроек, безопасное обновление кэша значков с подтверждением.
-- Исходники и сборка доступны здесь. Никаких системных DLL и коллекций иконок в релизе нет: тема создаётся локально из ресурсов установленной Windows.
+- Separate English and Russian editions, including localized built-in dialogs and messages.
+- Any folder color from the palette or a six-digit HEX value (for example, `779B62`).
+- Preserves the original icon shape, depth, shading and transparency. Supports compatible ordinary and special system folders, including some File Explorer navigation icons.
+- Optional synchronization of the mouse selection border and transparent fill on the desktop with the folder color.
+- Restores previous settings and refreshes the icon cache after explicit confirmation.
+- Source and build instructions are included here. No system DLLs or icon collections are included in the release; themes are generated locally from your installed Windows resources.
 
-## Установка
+## Installation
 
-**Требования:** Windows 11 x64; .NET Framework 4.8/4.8.1 (входит в современную Windows 11); Python 3.13 x64; Windhawk и официальный мод Resource Redirect. Проверено на Windows 11 25H2 (сборка 26200), Windhawk 1.7.3 и Resource Redirect 1.3. В версии 3.2 протестированы сборка и интерфейс обеих языковых версий, генерация и восстановление цветов выделения; новая установка на отдельной системе и реальная смена темы в 3.2 дополнительно не тестировались. Другие сборки и темы могут отличаться; Windows 10 и ARM64 не проверены. Для применения темы Windhawk потребуются права администратора в том же пользовательском профиле.
+**Requirements:** Windows 11 x64; .NET Framework 4.8/4.8.1 (included in modern Windows 11); Python 3.13 x64; Windhawk and the official Resource Redirect mod. Tested on Windows 11 25H2 (build 26200), Windhawk 1.7.3 and Resource Redirect 1.3. Version 3.2 has been tested for both compiled editions, their interfaces, and folder generator/selection behavior in automated tests; a fresh installation on a separate machine and live theme changes in version 3.2 have not been additionally tested. Other Windows builds and themes may differ; Windows 10 and ARM64 are untested. Applying a Windhawk theme requires administrator permission within the same Windows user account.
 
-1. Скачай [Windhawk](https://windhawk.net/) с официального сайта и установи. Запусти приложение.
-2. В Windhawk открой каталог модов (Explore), найди **Resource Redirect** автора **m417z** ([страница мода](https://windhawk.net/mods/icon-resource-redirect)), установи и включи. Открой Details → Settings и один раз сохрани настройки. Не нужно вручную заменять системные файлы или устанавливать сторонние темы. Windhawk должен оставаться включённым.
-3. Установи [Python 3.13 x64](https://www.python.org/downloads/windows/) с Python Launcher (команда `py`). В терминале Windows выполни:
+1. Download [Windhawk](https://windhawk.net/) from the official website, install it, and launch it.
+2. In Windhawk, open Explore, find **Resource Redirect** by **m417z** ([mod page](https://windhawk.net/mods/icon-resource-redirect)), install it and enable it. Open Details → Settings and save the settings once. There is no need to manually replace system files or install third-party themes. Windhawk must remain enabled.
+3. Install [Python 3.13 x64](https://www.python.org/downloads/windows/) with Python Launcher (the `py` command). Run the following in a Windows terminal:
 
    ```powershell
    py -3.13 -m pip install Pillow==12.3.0 numpy==2.5.3
    ```
 
-4. Открой [Releases](https://github.com/vadrop/FolderTone/releases/latest). Скачай `FolderTone-3.2-Windows-x64.zip` из раздела **Assets** (не архив Source code), распакуй в отдельную папку и запусти `FolderTone-3.2-RU.exe`. Можно также скачать `FolderTone-3.2-RU.exe` напрямую: оба файла генератора встроены в EXE. Программа не подписана цифровой подписью; при сомнениях можно собрать её из опубликованных исходников. Не отключай системную защиту.
+4. Open [Releases](https://github.com/vadrop/FolderTone/releases/latest). Download `FolderTone-3.2-Windows-x64.zip` from **Assets** (not the Source code archive), extract it to a separate folder, and run `FolderTone-3.2-EN.exe`. You can also download `FolderTone-3.2-EN.exe` directly: both generator scripts are embedded in the EXE. The app is unsigned; if you are unsure, you can build it from the published source. Do not disable system protection.
 
-## Как изменить цвет
+## How to change the color
 
-1. Выбери цвет из палитры, нажми **«Палитра…»** для ручной настройки RGB или введи 6 символов HEX без `#`.
-2. Если хочешь поменять ещё и прямоугольник выделения, поставь галочку **«Рамка и заливка выделения в цвет папок»**. По умолчанию она выключена. Эта настройка использует два системных цвета Windows, поэтому может затронуть выделение и ссылки в старых приложениях; режим высокой контрастности не меняется.
-3. Нажми **«Применить цвет»**. При установке новой темы подтверди штатный запрос UAC Windows. Если применён тот же оттенок, повторный запрос не нужен.
-4. Если часть иконок всё ещё старая, нажми **«Обновить кэш значков…»**, предварительно закончив копирование или перемещение файлов. Проводник и панель задач кратко перезапустятся; компьютер не перезагружается.
-5. Для возврата только цвета выделения сними галочку и снова примени цвет. **«Вернуть исходную тему»** восстанавливает прежние настройки Resource Redirect и исходные цвета выделения. Затем при необходимости обнови кэш.
+1. Select a palette color, use **Palette…** to choose RGB manually, or enter six HEX characters without `#`.
+2. If you also want to recolor the desktop selection rectangle, check **Match selection border and fill to folder color**. This is off by default. It uses two Windows system colors, so it may also affect selections and links in legacy apps; high contrast mode is not modified.
+3. Click **Apply color**. Approve the normal Windows UAC prompt when applying a new theme. Reapplying the same shade does not require another elevation.
+4. If some icons have not changed, click **Refresh icon cache…** after finishing any file copy or move operations. File Explorer and the taskbar will restart briefly; the PC will not reboot.
+5. To restore only selection colors, uncheck the selection option and apply again. **Restore original theme** restores previous Resource Redirect settings and the original selection colors. Refresh the cache afterward if necessary.
 
-Данные приложения сохраняются в `%LOCALAPPDATA%\FolderToneResource`. Обе языковые версии используют общие данные темы; при обновлении тему можно оставить активной. Не удаляй эту папку или мод Windhawk, пока тема активна. Чтобы удалить программу, сначала восстанови исходную тему; после этого можно удалить скачанный EXE и собственные локальные данные FolderTone.
+App data is saved in `%LOCALAPPDATA%\FolderToneResource`. Both editions share the theme data; the active theme can remain enabled when upgrading. Do not delete this folder or the Windhawk mod while the theme is active. To uninstall, restore the original theme first, then delete the downloaded EXE and your local FolderTone data.
 
-## Если что-то не работает
+## Troubleshooting
 
-| Симптом | Что делать |
+| Problem | What to do |
 | --- | --- |
-| Resource Redirect не найден | Проверь, что установлен именно мод m417z, он включён и его настройки сохранены. |
-| Python не найден | Выполни `py -3.13 --version` и команду установки зависимостей из раздела выше. |
-| Цвет не изменился | Проверь состояние Windhawk и обнови кэш значков через программу. Если иконки не поддерживаются, пришли ОС/сборку и скрин в Issues. |
-| Рамка выделения осталась синей | Проверь галочку, снова нажми «Применить цвет», начни новое выделение. Изменения темы Windows могут сбрасывать системные цвета. |
-| После обновления Windows часть значков другая | Системные ресурсы и их идентификаторы могут измениться; восстанови исходную тему и сообщи о проблеме. |
-| Уже есть своя тема Windhawk | FolderTone сохраняет настройки, которые изменяет, и не перезаписывает настройки, изменённые вне программы после применения. |
+| Resource Redirect not found | Verify that m417z's official mod is installed, enabled and its settings have been saved. |
+| Python not found | Run `py -3.13 --version` and install the dependencies using the command above. |
+| Color has not changed | Check Windhawk and refresh the icon cache using FolderTone. If icons are unsupported, report your Windows version/build and a screenshot in Issues. |
+| Selection rectangle remains blue | Check the selection option, click **Apply color** again, then start a new selection. Windows theme changes can reset system colors. |
+| Some icons changed after a Windows update | System resources and identifiers can change; restore the original theme and report the problem. |
+| A custom Windhawk theme already exists | FolderTone saves the settings it modifies and does not overwrite settings changed externally after applying a theme. |
 
-FolderTone не перекрашивает все значки Windows и сторонних приложений; набор зависит от ресурсов и их идентификаторов на конкретной сборке. Низкоуровневое перенаправление ресурсов выполняет официальный сторонний мод Windhawk; функция «Redirect all loaded resources» у него экспериментальная. Перед применением сохрани текущую работу. Приложение не заменяет DLL в System32.
+FolderTone does not recolor every Windows or third-party app icon. The supported set depends on system resources and identifiers on your build. Low-level resource redirection is handled by the independent official Windhawk mod, whose **Redirect all loaded resources** mode is experimental. Save your work before applying changes. FolderTone never replaces DLLs in System32.
 
-## Сборка из исходников
+## Build from source
 
 ```powershell
 git clone https://github.com/vadrop/FolderTone.git
@@ -74,8 +74,8 @@ py -3.13 -m pip install -r requirements.txt
 .\build.ps1 -RunTests
 ```
 
-Результат в `dist/` (EXE, ZIP, SHA256). Сборка использует стандартный компилятор C# .NET Framework, без Visual Studio и без SDK .NET. Дополнительный тест генерации из локальных ресурсов Windows: `py -3.13 tests/test_generator.py --real`. Он пишет только во временную папку и не активирует тему.
+Build output is in `dist/` (EXE, ZIP and SHA256). The build uses the standard .NET Framework C# compiler, without Visual Studio or the .NET SDK. The additional integration test for local Windows resources is `py -3.13 tests/test_generator.py --real`. It writes only to a temporary directory and does not activate a theme.
 
-Важное ограничение: компиляция и тесты выполняются по опубликованным шагам, но побайтовая воспроизводимость бинарника старым компилятором не гарантируется.
+Important limitation: compilation and tests follow the published steps but byte-for-byte binary reproducibility is not guaranteed with the legacy compiler.
 
-Windhawk, Resource Redirect, Python, Pillow и NumPy являются независимыми проектами. Windows и её ресурсы принадлежат Microsoft. FolderTone не включает эти компоненты в релиз и не является официальным продуктом Microsoft или Windhawk.
+Windhawk, Resource Redirect, Python, Pillow and NumPy are independent projects. Windows and its resources belong to Microsoft. FolderTone does not include these dependencies or distribute Windows system DLLs, icon collections, third-party executables or credentials. FolderTone is not an official Microsoft or Windhawk product.

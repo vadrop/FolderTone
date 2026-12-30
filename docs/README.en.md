@@ -4,6 +4,12 @@ A Windows 11 x64 utility for recoloring compatible system folder icons with a ch
 
 [Download](https://github.com/vadrop/FolderTone/releases/latest) · [Русский](../README.md)
 
+## Before and after
+
+![Before and after: original Windows system folder icons and the same icons recolored in #9F70CD, with mint, gold and graphite examples](images/before-after.png)
+
+*Visual comparison rendered from genuine Windows icon resources and FolderTone-generated themes. This is an illustrative example, not a personal desktop screenshot.*
+
 ## Quick start
 
 1. Install [Windhawk](https://windhawk.net/). Install and enable [Resource Redirect](https://windhawk.net/mods/icon-resource-redirect) by m417z; open its settings and save once.

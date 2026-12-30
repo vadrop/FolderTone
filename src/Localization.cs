@@ -2,42 +2,16 @@
 using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
-using Microsoft.Win32;
 
 namespace FolderTone {
 internal static class LocalText {
-    internal const string PreferencePath = @"Software\FolderTone\Preferences";
-    internal const string PreferenceName = "Language";
-    internal static bool English { get; private set; }
-
-    internal static bool ParseLanguage(string value, bool fallbackEnglish) {
-        if (String.Equals(value, "en", StringComparison.OrdinalIgnoreCase)) return true;
-        if (String.Equals(value, "ru", StringComparison.OrdinalIgnoreCase)) return false;
-        return fallbackEnglish;
-    }
-    internal static bool ReadLanguage(string path, bool fallbackEnglish) {
-        using (var prefs = Registry.CurrentUser.OpenSubKey(path)) {
-            return ParseLanguage(prefs == null ? null : prefs.GetValue(PreferenceName) as string, fallbackEnglish);
-        }
-    }
-    internal static void WriteLanguage(string path, bool english) {
-        using (var prefs = Registry.CurrentUser.CreateSubKey(path)) {
-            if (prefs == null) throw new InvalidOperationException(T("Не удалось сохранить язык.", "Could not save the language preference."));
-            prefs.SetValue(PreferenceName, english ? "en" : "ru", RegistryValueKind.String);
-        }
-    }
-    internal static void Load() {
-        bool fallback = !CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ru", StringComparison.OrdinalIgnoreCase);
-        try { English = ReadLanguage(PreferencePath, fallback); }
-        catch (Exception) { English = fallback; }
-    }
-    internal static void Use(bool english, bool persist) {
-        if (persist) WriteLanguage(PreferencePath, english);
-        English = english;
-    }
+#if FOLDERTONE_EN
+    internal const bool English = true;
+#else
+    internal const bool English = false;
+#endif
     internal static string T(string russian, string english) { return English ? english : russian; }
 }
-
 internal static class LocalDialogs {
     private static string T(string ru, string en) { return LocalText.T(ru,en); }
     private static readonly Color Bg = Color.FromArgb(28,31,36);

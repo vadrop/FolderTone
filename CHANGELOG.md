@@ -1,19 +1,18 @@
 # Changelog
 
-## 3.2 - English and Russian interface
+## 3.2 - Separate English and Russian editions
 
-- Switch English / Russian immediately in the main window; preference saved per Windows user.
+- Two separate builds, each with a fixed interface language.
 - Localized app text, custom color picker, confirmation/error dialogs and user-facing status/error messages.
 - Existing icon generation, Windhawk configuration and selection-color rollback behavior preserved.
-- Added language persistence and compiled-executable UI regression tests, updated both documentation languages and interface previews.
+- Added compiled-executable UI regression tests, updated both documentation languages and interface previews.
 
-## 3.2 - Русский и английский интерфейс
+## 3.2 - Отдельные русская и английская версии
 
-- Мгновенное переключение русского и английского языков в главном окне; выбор сохраняется для пользователя Windows.
+- Две отдельные сборки, каждая с фиксированным языком интерфейса.
 - Локализованы интерфейс, выбор цвета, диалоги подтверждения и ошибок, пользовательские статусы.
-- Сохранена логика генерации значков, настройки Windhawk и восстановления цвета выделения.
-- Добавлены тесты сохранения языка и интерфейса собранного EXE, обновлены инструкции на обоих языках и иллюстрации.
-
+- Сохранены функции генерации иконок, настройки Windhawk и восстановления цвета выделения.
+- Добавлены тесты интерфейса обеих сборок EXE, обновлены инструкции на двух языках и иллюстрации.
 ## 3.1 — Public release
 
 - Optional desktop selection rectangle synchronization; instant per-user color change and original-value recovery.

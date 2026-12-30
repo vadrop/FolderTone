@@ -133,20 +133,20 @@ class Program {
  }
 
  [STAThread]static void Main(string[] args){
- LocalText.Load(); Application.EnableVisualStyles();
+ Application.EnableVisualStyles();
  if(args.Length>0){try{bool ok;if(args[0]=="--restore"){ok=Configure("",true);}else if(args.Length==2&&args[0]=="--configure"&&Hex(args[1]))ok=Configure(args[1],false);else return;Notify();Environment.Exit(ok?0:0);}catch(Exception e){LocalDialogs.Error(null,e.Message);Environment.Exit(1);}return;}
  Application.Run(new Palette());}
  internal class Palette : Form {
    Color col=Color.FromArgb(159,112,205);
-   Label state,brand,title,subtitle,warning,languageLabel;
+   Label state,brand,title,subtitle,warning,editionLabel;
    Panel swatch;
    TextBox hex;
    Button apply,restore,picker,refresh;
    readonly System.Collections.Generic.List<Button> presets=new System.Collections.Generic.List<Button>();
    CheckBox selection;
-   ComboBox language;
-   readonly bool persistLanguage;
-   bool busy=false,changingLanguage=false;
+
+
+   bool busy=false;
 
    readonly Color bg=Color.FromArgb(28,31,36),fg=Color.FromArgb(235,238,242);
    Label LabelAt(string s,int x,int y,int w,int h,float size,bool bold=false){
@@ -160,19 +160,14 @@ class Program {
      b.FlatAppearance.BorderColor=Color.FromArgb(80,88,97);Controls.Add(b);b.Click+=(a,e)=>f();return b;
    }
    static string T(string ru,string en){return LocalText.T(ru,en);}
-   internal Palette() : this(true) {}
-   internal Palette(bool persistLanguage) {
-     this.persistLanguage=persistLanguage;
+
+   internal Palette() {
+
      StartPosition=FormStartPosition.CenterScreen;ClientSize=new Size(560,554);
      BackColor=bg;FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;
      brand=LabelAt("",26,20,304,26,9,true);
-     languageLabel=LabelAt("",356,23,68,22,9);
-     language=new ComboBox {Name="LanguageSelector",DropDownStyle=ComboBoxStyle.DropDownList,
-       Left=421,Top=19,Width=107,Height=29,FlatStyle=FlatStyle.Flat,
-       BackColor=Color.FromArgb(44,49,57),ForeColor=fg,Font=new Font("Segoe UI",10)};
-     language.Items.AddRange(new object[]{"Русский","English"});
-     language.SelectedIndex=LocalText.English?1:0;
-     Controls.Add(language);
+     editionLabel=LabelAt("",351,22,177,26,9,true);
+     editionLabel.TextAlign=ContentAlignment.MiddleRight;
      title=LabelAt("",26,50,500,49,24,true);
      subtitle=LabelAt("",27,105,500,26,10);
      string current=ConfiguredHex();if(current!=null)col=ColorTranslator.FromHtml("#"+current);
@@ -201,30 +196,15 @@ class Program {
        if(Hex(hex.Text)){col=ColorTranslator.FromHtml("#"+hex.Text);swatch.BackColor=col;apply.Enabled=!busy;}
        else apply.Enabled=false;
      };
-     language.SelectedIndexChanged+=(a,e)=>ChangeLanguage();
+
      FormClosing+=(a,e)=>{if(busy)e.Cancel=true;};
      ApplyLanguage();
    }
 
-   private void ChangeLanguage() {
-     if(changingLanguage || busy)return;
-     bool english=language.SelectedIndex==1;
-     if(english==LocalText.English)return;
-     try {
-       LocalText.Use(english,persistLanguage);
-       ApplyLanguage();
-     } catch(Exception ex) {
-       changingLanguage=true;
-       language.SelectedIndex=LocalText.English?1:0;
-       changingLanguage=false;
-       LocalDialogs.Error(this,T("Не удалось сохранить язык. ","Could not save the language preference. ")+ex.Message);
-     }
-   }
    private void ApplyLanguage() {
      Text="FolderTone 3.2  |  "+T("Цвет системных папок","System folder colors");
      brand.Text=T("FOLDERTONE     /     РЕСУРСЫ","FOLDERTONE     /     RESOURCE ENGINE");
-     languageLabel.Text=T("Язык","Language");
-     language.AccessibleName=languageLabel.Text;
+     editionLabel.Text=T("РУССКАЯ ВЕРСИЯ","ENGLISH VERSION");
      title.Text=T("Цвет папок Windows","Windows folder colors");
      subtitle.Text=T("Сохраняет форму исходной темы папок.","Preserves the original folder design.");
      hex.AccessibleName=T("Цвет HEX","HEX color");
@@ -240,7 +220,7 @@ class Program {
 
    private void SetBusy(bool value) {
      busy=value;apply.Enabled=!value&&Hex(hex.Text);restore.Enabled=!value;
-     selection.Enabled=!value;language.Enabled=!value;refresh.Enabled=!value;picker.Enabled=!value;
+     selection.Enabled=!value;refresh.Enabled=!value;picker.Enabled=!value;
      hex.Enabled=!value;foreach(var p in presets)p.Enabled=!value;
      UseWaitCursor=value;
    }

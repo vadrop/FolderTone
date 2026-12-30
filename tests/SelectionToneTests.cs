@@ -72,54 +72,33 @@ internal static class SelectionTests {
  }
  private static void CheckUI() {
    Application.EnableVisualStyles();
-   LocalText.Use(false,false);
    var program=Assembly.GetExecutingAssembly().GetType("FolderTone.Program",true);
    string active=(string)program.GetMethod("ConfiguredHex",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,null);
-   using(var ui=new Program.Palette(false)) {
-     CheckBox box=null; TextBox hex=null; ComboBox lang=null; bool apply=false, reset=false, notice=false;
+   using(var ui=new Program.Palette()) {
+     CheckBox box=null;TextBox hex=null;bool hasCombo=false;
      foreach(Control c in ui.Controls){
        if(c is CheckBox)box=(CheckBox)c;
        if(c is TextBox)hex=(TextBox)c;
-       if(c is ComboBox)lang=(ComboBox)c;
-       if(c is Button&&c.Text=="Применить цвет")apply=true;
-       if(c is Button&&c.Text=="Вернуть исходную тему")reset=true;
-       if(c is Label&&c.Text.Contains("старых программах"))notice=true;
+       if(c is ComboBox)hasCombo=true;
        ExpectBounds(c,ui);
      }
-     Expect(box!=null && box.Checked==SelectionTone.Enabled() && notice,"Russian opt-in state and side effect disclosure are present");
-     Expect(hex!=null&&apply&&reset&&lang!=null&&lang.SelectedIndex==0,"Russian controls and language selector retained");
-     Expect(String.IsNullOrEmpty(active)?hex.Text=="9F70CD":hex.Text==active,"active folder HEX is loaded");
+     Expect(!hasCombo,"fixed-language edition has no language selector");
+     Expect(box!=null&&box.Checked==SelectionTone.Enabled(),"selection sync state retained");
+     Expect(hex!=null&&(String.IsNullOrEmpty(active)?hex.Text=="9F70CD":hex.Text==active),"active folder HEX retained");
+     bool english=LocalText.English; if(english){
+       Expect(ui.Text.Contains("System folder colors")&&HasText(ui,"Windows folder colors"),"English edition heading");
+       Expect(HasText(ui,"Apply color")&&HasText(ui,"Restore original theme")&&HasText(ui,"Refresh icon cache…")&&HasText(ui,"Palette…"),"all English action buttons");
+       Expect(HasText(ui,"Match selection border and fill to folder color")&&HasText(ui,"May also change selections and links in legacy Windows apps."),"English checkbox and disclosure");
+     }else{
+       Expect(ui.Text.Contains("Цвет системных папок")&&HasText(ui,"Цвет папок Windows"),"Russian edition heading");
+       Expect(HasText(ui,"Применить цвет")&&HasText(ui,"Вернуть исходную тему")&&HasText(ui,"Обновить кэш значков…")&&HasText(ui,"Палитра…"),"all Russian action buttons");
+       Expect(HasText(ui,"Рамка и заливка выделения в цвет папок")&&HasText(ui,"Может также менять выделение и ссылки в старых программах Windows."),"Russian checkbox and disclosure");
+     }
      hex.Text="52C6A3";
-     box.Checked=!box.Checked;
-     bool checkedBefore=box.Checked;
-     lang.SelectedIndex=1;
-     Expect(LocalText.English&&ui.Text.Contains("System folder colors")&&HasText(ui,"Windows folder colors"),"switch to English updates window title and heading");
-     Expect(HasText(ui,"Apply color")&&HasText(ui,"Restore original theme")&&HasText(ui,"Refresh icon cache…")&&HasText(ui,"Palette…"),"all action buttons switch to English");
-     Expect(HasText(ui,"Match selection border and fill to folder color")&&HasText(ui,"May also change selections and links in legacy Windows apps."),"English checkbox and disclosure");
-     Expect(hex.Text=="52C6A3"&&box.Checked==checkedBefore,"language switch preserves unsaved color and selection values");
-     foreach(Control c in ui.Controls)ExpectBounds(c,ui);
-     lang.SelectedIndex=0;
-     Expect(!LocalText.English&&ui.Text.Contains("Цвет системных папок")&&HasText(ui,"Применить цвет")&&HasText(ui,"Обновить кэш значков…"),"switch back to Russian works");
-     Expect(hex.Text=="52C6A3"&&box.Checked==checkedBefore,"switch back preserves unsaved fields");
+     Expect(hex.Text=="52C6A3","editable HEX retained");
    }
-
-   string preferences=@"Software\FolderTone\Verification-Language-" + Guid.NewGuid().ToString("N");
-   try {
-     Expect(LocalText.ReadLanguage(preferences,true),"missing preference follows English fallback");
-     Expect(!LocalText.ReadLanguage(preferences,false),"missing preference follows Russian fallback");
-     LocalText.WriteLanguage(preferences,true);
-     Expect(LocalText.ReadLanguage(preferences,false),"English preference persists across independent registry reads");
-     LocalText.WriteLanguage(preferences,false);
-     Expect(!LocalText.ReadLanguage(preferences,true),"Russian preference persists across independent registry reads");
-     using(var key=Registry.CurrentUser.OpenSubKey(preferences,true)) key.SetValue(LocalText.PreferenceName,"invalid");
-     Expect(LocalText.ReadLanguage(preferences,true),"invalid preference safely falls back");
-   } finally {Registry.CurrentUser.DeleteSubKeyTree(preferences,false);}
-   LocalText.Use(true,false);
    try{SelectionTone.FromHex("bad");throw new Exception("bad HEX accepted");}
-   catch(ArgumentException e){Expect(e.Message.Contains("Six HEX characters"),"English validation error");}
-   LocalText.Use(false,false);
-   try{SelectionTone.FromHex("bad");throw new Exception("bad HEX accepted");}
-   catch(ArgumentException e){Expect(e.Message.Contains("шесть символов"),"Russian validation error");}
+   catch(ArgumentException e){Expect(e.Message.Contains(LocalText.English?"Six HEX characters":"шесть символов"),"localized validation error");}
  }
  private static bool HasText(Control container,string text){
    foreach(Control c in container.Controls)if(c.Text==text)return true;

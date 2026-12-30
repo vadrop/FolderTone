@@ -10,17 +10,18 @@
 
 *Visual comparison rendered from genuine Windows icon resources and FolderTone-generated themes. This is an illustrative example, not a personal desktop screenshot.*
 
-## Interface and language
+## Two language editions
 
-Choose **English** or **Русский** in the upper-right corner. The interface, built-in dialogs, app-generated error messages and statuses switch immediately without restarting. Your language preference is saved for the current Windows user. On first launch, FolderTone defaults to Russian if Windows uses Russian, and to English otherwise.
+Choose the separate application in your preferred language: [Download the English edition (EN)](https://github.com/vadrop/FolderTone/releases/download/v3.2/FolderTone-3.2-EN.exe) or [download the Russian edition (RU)](https://github.com/vadrop/FolderTone/releases/download/v3.2/FolderTone-3.2-RU.exe). [ZIP with both editions](https://github.com/vadrop/FolderTone/releases/download/v3.2/FolderTone-3.2-Windows-x64.zip).
 
-![English FolderTone 3.2 interface with the language selector and color palette](images/interface.en.png)
+Each edition always opens in its own language, regardless of the Windows display language. There is no language selector. Both editions have the same features.
 
-*FolderTone 3.2 interface captured directly from the compiled application. Windows UAC prompts and technical messages produced by external components remain in their own language.*
+![English FolderTone 3.2 interface with the color palette](images/interface.en.png)
 
+*Interface captured directly from the compiled English edition. Windows UAC prompts and technical messages produced by external components remain in their own language.*
 ## Features
 
-- Russian and English interface with immediate switching and a saved language preference.
+- Separate English and Russian editions, including localized built-in dialogs and messages.
 - Any folder color from the palette or a six-digit HEX value (for example, `779B62`).
 - Preserves the original icon shape, depth, shading and transparency. Supports compatible ordinary and special system folders, including some File Explorer navigation icons.
 - Optional synchronization of the mouse selection border and transparent fill on the desktop with the folder color.
@@ -29,7 +30,7 @@ Choose **English** or **Русский** in the upper-right corner. The interfac
 
 ## Installation
 
-**Requirements:** Windows 11 x64; .NET Framework 4.8/4.8.1 (included in modern Windows 11); Python 3.13 x64; Windhawk and the official Resource Redirect mod. Tested on Windows 11 25H2 (build 26200), Windhawk 1.7.3 and Resource Redirect 1.3. Version 3.2 has been tested for live language switching, preference persistence, building, and folder generator/selection behavior in automated tests; a fresh installation on a separate machine and live theme changes in version 3.2 have not been additionally tested. Other Windows builds and themes may differ; Windows 10 and ARM64 are untested. Applying a Windhawk theme requires administrator permission within the same Windows user account.
+**Requirements:** Windows 11 x64; .NET Framework 4.8/4.8.1 (included in modern Windows 11); Python 3.13 x64; Windhawk and the official Resource Redirect mod. Tested on Windows 11 25H2 (build 26200), Windhawk 1.7.3 and Resource Redirect 1.3. Version 3.2 has been tested for both compiled editions, their interfaces, and folder generator/selection behavior in automated tests; a fresh installation on a separate machine and live theme changes in version 3.2 have not been additionally tested. Other Windows builds and themes may differ; Windows 10 and ARM64 are untested. Applying a Windhawk theme requires administrator permission within the same Windows user account.
 
 1. Download [Windhawk](https://windhawk.net/) from the official website, install it, and launch it.
 2. In Windhawk, open Explore, find **Resource Redirect** by **m417z** ([mod page](https://windhawk.net/mods/icon-resource-redirect)), install it and enable it. Open Details → Settings and save the settings once. There is no need to manually replace system files or install third-party themes. Windhawk must remain enabled.
@@ -39,7 +40,7 @@ Choose **English** or **Русский** in the upper-right corner. The interfac
    py -3.13 -m pip install Pillow==12.3.0 numpy==2.5.3
    ```
 
-4. Open [Releases](https://github.com/vadrop/FolderTone/releases/latest). Download `FolderTone-3.2-Windows-x64.zip` from **Assets** (not the Source code archive), extract it to a separate folder, and run `FolderTone3.exe`. You can also download `FolderTone3.exe` directly: both generator scripts are embedded in the EXE. The app is unsigned; if you are unsure, you can build it from the published source. Do not disable system protection.
+4. Open [Releases](https://github.com/vadrop/FolderTone/releases/latest). Download `FolderTone-3.2-Windows-x64.zip` from **Assets** (not the Source code archive), extract it to a separate folder, and run `FolderTone-3.2-EN.exe`. You can also download `FolderTone-3.2-EN.exe` directly: both generator scripts are embedded in the EXE. The app is unsigned; if you are unsure, you can build it from the published source. Do not disable system protection.
 
 ## How to change the color
 
@@ -49,7 +50,7 @@ Choose **English** or **Русский** in the upper-right corner. The interfac
 4. If some icons have not changed, click **Refresh icon cache…** after finishing any file copy or move operations. File Explorer and the taskbar will restart briefly; the PC will not reboot.
 5. To restore only selection colors, uncheck the selection option and apply again. **Restore original theme** restores previous Resource Redirect settings and the original selection colors. Refresh the cache afterward if necessary.
 
-App data is saved in `%LOCALAPPDATA%\FolderToneResource`. Your language is saved in FolderTone's per-user preferences; the active theme can remain enabled when upgrading. Do not delete this folder or the Windhawk mod while the theme is active. To uninstall, restore the original theme first, then delete the downloaded EXE and your local FolderTone data.
+App data is saved in `%LOCALAPPDATA%\FolderToneResource`. Both editions share the theme data; the active theme can remain enabled when upgrading. Do not delete this folder or the Windhawk mod while the theme is active. To uninstall, restore the original theme first, then delete the downloaded EXE and your local FolderTone data.
 
 ## Troubleshooting
 

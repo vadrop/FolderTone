@@ -37,7 +37,7 @@ internal static class SelectionTone {
 
  internal static Target FromHex(string hex) {
    if (hex == null || hex.Length != 6 || !System.Text.RegularExpressions.Regex.IsMatch(hex, @"\A[0-9A-Fa-f]{6}\z"))
-     throw new ArgumentException("Нужны шесть символов HEX.");
+     throw new ArgumentException(LocalText.T("Нужны шесть символов HEX.", "Six HEX characters are required."));
    int n = Int32.Parse(hex, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
    int r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
    return new Target {
@@ -55,24 +55,24 @@ internal static class SelectionTone {
      bool held = false;
      try {
        try { held = guard.WaitOne(5000); } catch (AbandonedMutexException) { held = true; }
-       if (!held) throw new InvalidOperationException("Цвет выделения уже меняется в другом окне FolderTone.");
+       if (!held) throw new InvalidOperationException(LocalText.T("Цвет выделения уже меняется в другом окне FolderTone.", "The selection color is already being changed in another FolderTone window."));
        bool contrast = SystemInformation.HighContrast;
        if (enabled && !reset && contrast)
-         throw new InvalidOperationException("Режим высокой контрастности включён. Цвет выделения не менялся.");
+         throw new InvalidOperationException(LocalText.T("Режим высокой контрастности включён. Цвет выделения не менялся.", "High contrast mode is enabled. The selection color was not changed."));
        using (var colors = Registry.CurrentUser.OpenSubKey(ColorsPath, true))
        using (var prefs = Registry.CurrentUser.CreateSubKey(SettingsPath)) {
-         if (colors == null) throw new InvalidOperationException("Настройки цветов Windows недоступны.");
+         if (colors == null) throw new InvalidOperationException(LocalText.T("Настройки цветов Windows недоступны.", "Windows color settings are unavailable."));
          var edit = new Editor(colors, prefs, i => GetSysColor(ColorIndices[i]), (slots, values) => {
            int[] indices = Array.ConvertAll(slots, i => ColorIndices[i]);
            if (!SetSysColors(indices.Length, indices, values))
-             throw new Win32Exception(Marshal.GetLastWin32Error(), "Windows не применила цвет выделения в текущем сеансе.");
+             throw new Win32Exception(Marshal.GetLastWin32Error(), LocalText.T("Windows не применила цвет выделения в текущем сеансе.", "Windows did not apply the selection color in the current session."));
          });
          string result;
          if (enabled && !reset) {
            edit.Apply(FromHex(hex));
-           result = "Рамка и заливка выделения настроены.";
+           result = LocalText.T("Рамка и заливка выделения настроены.", "The selection border and fill are configured.");
          } else {
-           result = edit.Restore(!contrast) ? "Прежний цвет выделения восстановлен." : "";
+           result = edit.Restore(!contrast) ? LocalText.T("Прежний цвет выделения восстановлен.", "The previous selection color has been restored.") : "";
          }
          if (!reset) prefs.SetValue(SyncValue, enabled ? 1 : 0, RegistryValueKind.DWord);
          return result;
@@ -118,24 +118,24 @@ internal static class SelectionTone {
      writeLive(index.ToArray(), values.ToArray());
      foreach (int i in index) {
        if (readLive(i) != desired[i].Live)
-         throw new InvalidOperationException("Проверка текущего системного цвета не прошла.");
+         throw new InvalidOperationException(LocalText.T("Проверка текущего системного цвета не прошла.", "Validation of the current system color failed."));
      }
    }
    private static Journal Decode(byte[] bytes) {
      if (bytes == null) return null;
      using (var s = new MemoryStream(bytes))
      using (var r = new BinaryReader(s)) {
-       if (r.ReadString() != "FTSEL1") throw new InvalidDataException("Не читается резервная копия цвета выделения.");
+       if (r.ReadString() != "FTSEL1") throw new InvalidDataException(LocalText.T("Не читается резервная копия цвета выделения.", "The selection color backup could not be read."));
        var j = new Journal { Applied = FromHex(r.ReadString()), Original = new ColorValue[ColorNames.Length] };
        for (int i = 0; i < j.Original.Length; i++) {
          int type = r.ReadByte();
-         if (type > 2) throw new InvalidDataException("Неизвестный формат исходного цвета выделения.");
+         if (type > 2) throw new InvalidDataException(LocalText.T("Неизвестный формат исходного цвета выделения.", "Unknown original selection color format."));
          j.Original[i] = new ColorValue {
            Kind = type == 2 ? RegistryValueKind.ExpandString : (type == 1 ? RegistryValueKind.String : RegistryValueKind.Unknown),
            Persistent = type == 0 ? null : r.ReadString(), Live = r.ReadUInt32()
          };
        }
-       if (s.Position != s.Length) throw new InvalidDataException("Повреждена резервная копия цвета выделения.");
+       if (s.Position != s.Length) throw new InvalidDataException(LocalText.T("Повреждена резервная копия цвета выделения.", "The selection color backup is damaged."));
        return j;
      }
    }
@@ -154,7 +154,7 @@ internal static class SelectionTone {
    }
    private byte[] ReadJournal() {
      object o = prefs.GetValue(JournalValue);
-     if (o != null && !(o is byte[])) throw new InvalidDataException("Не читается резервная копия цвета выделения.");
+     if (o != null && !(o is byte[])) throw new InvalidDataException(LocalText.T("Не читается резервная копия цвета выделения.", "The selection color backup could not be read."));
      return o as byte[];
    }
    private void SaveJournal(byte[] data) {
@@ -183,7 +183,7 @@ internal static class SelectionTone {
          WriteRuntime(current, before);
          SaveJournal(oldJournal);
        } catch (Exception rollback) {
-         throw new InvalidOperationException("Не удалось применить цвет выделения и полностью отменить попытку. Сохранена резервная запись. " + rollback.Message, error);
+         throw new InvalidOperationException(LocalText.T("Не удалось применить цвет выделения и полностью отменить попытку. Сохранена резервная запись. ", "Could not apply the selection color and fully roll back the attempt. The recovery record has been preserved. ") + rollback.Message, error);
        }
        throw;
      }
@@ -195,7 +195,7 @@ internal static class SelectionTone {
      var saved = (ColorValue[])before.Clone();
      var desired = new ColorValue[before.Length];
      for (int i = 0; i < before.Length; i++) {
-       if (!Supported(before[i])) throw new InvalidOperationException("Необычный формат настройки Windows: " + ColorNames[i] + ". Цвет не менялся.");
+       if (!Supported(before[i])) throw new InvalidOperationException(LocalText.T("Необычный формат настройки Windows: ", "Unexpected Windows setting format: ") + ColorNames[i] + LocalText.T(". Цвет не менялся.", ". The color was not changed."));
        if (known != null) {
          if (OwnedPersistent(before[i], known.Applied)) {
            saved[i].Persistent = known.Original[i].Persistent;

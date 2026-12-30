@@ -10,7 +10,7 @@ $exe = Join-Path $dist 'FolderTone3.exe'
 $options = @('/nologo','/optimize+','/platform:x64','/utf8output','/r:System.Windows.Forms.dll','/r:System.Drawing.dll',
     "/resource:$src\theme_generator.py,FolderTone.theme_generator.py",
     "/resource:$src\inspect_resources.py,FolderTone.inspect_resources.py",
-    "$src\FolderTone.cs","$src\SelectionTone.cs")
+    "$src\FolderTone.cs","$src\SelectionTone.cs","$src\Localization.cs")
 & $csc /target:winexe "/out:$exe" @options
 if ($LASTEXITCODE -ne 0) { throw 'Compilation failed.' }
 if ($RunTests) {
@@ -19,11 +19,16 @@ if ($RunTests) {
     if ($LASTEXITCODE -ne 0) { throw 'Test compilation failed.' }
     & $test
     if ($LASTEXITCODE -ne 0) { throw 'Selection tests failed.' }
+    $releaseTest = Join-Path $dist 'ReleaseUiTests.exe'
+    & $csc /nologo /target:exe /platform:x64 /utf8output /r:System.Windows.Forms.dll /r:System.Drawing.dll "/out:$releaseTest" "$root\tests\ReleaseUiTests.cs"
+    if ($LASTEXITCODE -ne 0) { throw 'Release UI test compilation failed.' }
+    & $releaseTest $exe
+    if ($LASTEXITCODE -ne 0) { throw 'Compiled EXE UI tests failed.' }
     & py -3.13 "$root\tests\test_generator.py"
     if ($LASTEXITCODE -ne 0) { throw 'Generator tests failed.' }
 }
-$zip = Join-Path $dist 'FolderTone-3.1-Windows-x64.zip'
-Compress-Archive -LiteralPath $exe,"$root\README.md","$root\requirements.txt" -DestinationPath $zip -Force
+$zip = Join-Path $dist 'FolderTone-3.2-Windows-x64.zip'
+Compress-Archive -LiteralPath $exe,"$root\README.md","$root\requirements.txt","$root\docs","$root\CHANGELOG.md" -DestinationPath $zip -Force
 $lines = foreach ($file in @($exe,$zip)) {
     ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant() + '  ' + [IO.Path]::GetFileName($file))
 }
